@@ -1,0 +1,4 @@
+{"levels": [
+  {"level": 1, "cases": [{"name": "small", "steps": [{"call": ["add", 1, 2]}]}]},
+  {"level": 2, "cases": [{"name": "negative", "steps": [{"call": ["add", -1, {"$file": "big.json"}], "expect": [4]}]}]}
+]}

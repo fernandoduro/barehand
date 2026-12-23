@@ -1,0 +1,10 @@
+{
+  "title": "Subscription renewals",
+  "source": "",
+  "difficulty": "easy",
+  "tags": ["dates", "edge cases", "levels"],
+  "levels": 2,
+  "mode": "cases",
+  "functions": ["Renewals", "NextRenewal"],
+  "languages": ["go", "php"]
+}

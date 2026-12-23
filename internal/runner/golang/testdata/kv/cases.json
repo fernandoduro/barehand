@@ -1,0 +1,20 @@
+{"levels": [{"level": 1, "cases": [
+  {"name": "set then get", "steps": [
+    {"call": ["set", "a", "1"], "expect": []},
+    {"call": ["get", "a"], "expect": ["1", true]},
+    {"call": ["get", "zzz"], "expect": ["", false]}
+  ]},
+  {"name": "keys sorted", "steps": [
+    {"call": ["set", "b", "2"], "expect": []},
+    {"call": ["set", "a", "1"], "expect": []},
+    {"call": ["keys"], "expect": [["a", "b"]]}
+  ]},
+  {"name": "error encoding", "steps": [
+    {"call": ["must_get", "zzz"], "expect": ["", true]},
+    {"call": ["set", "a", "1"], "expect": []},
+    {"call": ["must_get", "a"], "expect": ["1", null]}
+  ]},
+  {"name": "function and struct args", "steps": [
+    {"call": ["pair", {"Key": "k", "Value": "v"}], "expect": ["k=v"]}
+  ]}
+]}]}

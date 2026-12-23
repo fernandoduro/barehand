@@ -1,0 +1,30 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "cases": [
+        {"name": "an ordinary day", "steps": [{"call": ["Renewals", "2026-03-10", 3], "expect": [["2026-04-10", "2026-05-10", "2026-06-10"]]}]},
+        {"name": "the 31st goes back to the 31st", "steps": [{"call": ["Renewals", "2026-01-31", 3], "expect": [["2026-02-28", "2026-03-31", "2026-04-30"]]}]},
+        {"name": "February of a leap year", "steps": [{"call": ["Renewals", "2027-12-30", 3], "expect": [["2028-01-30", "2028-02-29", "2028-03-30"]]}]},
+        {"name": "started on a leap day", "steps": [{"call": ["Renewals", "2028-02-29", 12], "expect": [["2028-03-29", "2028-04-29", "2028-05-29", "2028-06-29", "2028-07-29", "2028-08-29", "2028-09-29", "2028-10-29", "2028-11-29", "2028-12-29", "2029-01-29", "2029-02-28"]]}]},
+        {"name": "across the end of the year", "steps": [{"call": ["Renewals", "2026-11-05", 3], "expect": [["2026-12-05", "2027-01-05", "2027-02-05"]]}]},
+        {"name": "no renewals", "steps": [{"call": ["Renewals", "2026-05-05", 0], "expect": [[]]}]}
+      ]
+    },
+    {
+      "level": 2,
+      "cases": [
+        {"name": "later this month", "steps": [{"call": ["NextRenewal", "2026-01-20", "2026-04-03"], "expect": ["2026-04-20"]}]},
+        {"name": "already renewed this month", "steps": [{"call": ["NextRenewal", "2026-01-20", "2026-04-25"], "expect": ["2026-05-20"]}]},
+        {"name": "on a renewal day", "steps": [{"call": ["NextRenewal", "2026-01-20", "2026-04-20"], "expect": ["2026-05-20"]}]},
+        {"name": "on a shortened renewal day", "steps": [{"call": ["NextRenewal", "2026-01-31", "2026-02-28"], "expect": ["2026-03-31"]}]},
+        {"name": "the day before a shortened renewal", "steps": [{"call": ["NextRenewal", "2026-01-31", "2026-02-27"], "expect": ["2026-02-28"]}]},
+        {"name": "on the start day", "steps": [{"call": ["NextRenewal", "2026-06-15", "2026-06-15"], "expect": ["2026-07-15"]}]},
+        {"name": "before the start, earlier in the year", "steps": [{"call": ["NextRenewal", "2026-06-15", "2026-02-01"], "expect": ["2026-07-15"]}]},
+        {"name": "years before the start", "steps": [{"call": ["NextRenewal", "2026-01-31", "2020-12-31"], "expect": ["2026-02-28"]}]},
+        {"name": "many years later", "steps": [{"call": ["NextRenewal", "1999-12-31", "2028-02-01"], "expect": ["2028-02-29"]}]},
+        {"name": "December to January", "steps": [{"call": ["NextRenewal", "2025-08-12", "2026-12-12"], "expect": ["2027-01-12"]}]}
+      ]
+    }
+  ]
+}

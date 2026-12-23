@@ -1,0 +1,1 @@
+{"title": "Outbox worker", "source": "", "difficulty": "hard", "tags": ["reliability", "retries", "interfaces"], "levels": 4, "mode": "native", "languages": ["go"]}

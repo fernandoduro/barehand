@@ -1,19 +1,26 @@
 # Barehand
 
-Local coding practice with no autocomplete and no AI. Pick an exercise, write the solution yourself, and run it against tests while the clock counts. Each level unlocks when you pass the one before. Exercises are in Go and PHP.
+Local coding practice with no autocomplete and no AI. Pick an exercise, write the solution yourself, and run it against tests while the clock counts. Each level unlocks when you pass the one before, and an exercise can come in several languages.
 
 ![An exercise in Barehand: the statement on the left, the editor on the right and the test results below](docs/exercise.png)
 
-Everything runs on your computer: no account, no server, no telemetry.
+Everything runs on your computer: no account, no cloud, no telemetry.
 
 ## Run it
 
-You need Go 1.26 and Node 22 to build, and PHP 8.3 for the PHP exercises. It is developed and tested on Linux.
+You need Go 1.26 and Node 22 to build. It is developed and tested on Linux.
 
     make build
     ./bin/barehand      # http://127.0.0.1:8787
 
 Run it from the repo root, or pass `-exercises`.
+
+Your code runs with the tools installed on your computer, so you only need the languages you want to practice:
+
+| Language | Needs |
+|---|---|
+| Go | Go 1.26, already needed to build |
+| PHP | PHP 8.3 |
 
 | Flag | Default |
 |---|---|
@@ -43,11 +50,11 @@ It refuses to listen on an address that other devices can reach, and other websi
 
 The reference solutions are in `exercises/<name>/<language>/`, so don't open them before you try.
 
-To write your own, see [docs/exercises.md](docs/exercises.md).
+To write your own, or to add a language, see [docs/exercises.md](docs/exercises.md).
 
 ## Development
 
-`make test` runs the tests and needs both Go and PHP. For UI work, run `make dev`, and in `web/` run `npm ci` once and then `npm run dev`: Vite serves on port 5173 and sends `/api` to the Go server.
+`make test` runs the tests and needs the tools of every language above. For UI work, run `make dev`, and in `web/` run `npm ci` once and then `npm run dev`: Vite serves on port 5173 and sends `/api` to the Go server.
 
 ## License
 
